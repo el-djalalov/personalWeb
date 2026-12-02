@@ -174,7 +174,11 @@ const schema = blogPostingSchema({
         </div>
       </header>
 
-      <!-- Hero Image -->
+      <!-- Hero image and body. On wide screens (90rem, 1440px+) the body runs the
+           full width of the image and the TOC sits in the right margin,
+           starting level with the image. Narrower desktops keep the TOC as
+           a column beside the body. -->
+      <div class="relative">
       {heroImage && (
         <div class="relative aspect-video mb-8 rounded-xl overflow-hidden">
           <img
@@ -190,7 +194,7 @@ const schema = blogPostingSchema({
       )}
 
       <!-- Content area with TOC -->
-      <div class="lg:grid lg:grid-cols-[1fr_220px] lg:gap-16">
+      <div class="lg:grid lg:grid-cols-[1fr_220px] lg:gap-16 min-[90rem]:block">
         <!-- Main content -->
         <div class="prose prose-slate dark:prose-invert prose-lg max-w-none
           prose-headings:scroll-mt-20 prose-headings:font-bold
@@ -209,12 +213,13 @@ const schema = blogPostingSchema({
 
         <!-- Table of Contents (desktop) -->
         {headings.length > 0 && (
-          <aside class="hidden lg:block">
+          <aside class="hidden lg:block min-[90rem]:absolute min-[90rem]:inset-y-0 min-[90rem]:left-[calc(100%+3rem)] min-[90rem]:w-[220px]">
             <div class="sticky top-24">
               <TableOfContents headings={headings} />
             </div>
           </aside>
         )}
+      </div>
       </div>
 
       <!-- Social Share -->

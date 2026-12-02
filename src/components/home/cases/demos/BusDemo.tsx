@@ -110,7 +110,7 @@ export default function BusDemo({ label, t }: Props) {
             <button
               type="button"
               onClick={() => handle(who)}
-              className="self-start rounded-md bg-crit px-3 py-1.5 text-[13px] font-semibold text-white"
+              className="self-start rounded-md bg-crit px-3 py-1.5 text-[13px] font-semibold text-destructive-foreground"
             >
               {t.acknowledge}
             </button>

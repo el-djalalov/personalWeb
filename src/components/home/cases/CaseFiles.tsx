@@ -177,12 +177,12 @@ export default function CaseFiles({ copy }: Props) {
         ref={listRef}
         role="tablist"
         aria-label={copy.tabsLabel}
-        className="sticky top-17 z-20 flex gap-0.5 overflow-x-auto rounded-[14px] border border-log-line bg-log-bg p-2 text-sm text-log-text shadow-lg scrollbar-none lg:top-24 lg:flex-col lg:shadow-none"
+        className="sticky top-17 z-20 flex gap-0.5 overflow-x-auto rounded-[14px] border border-border bg-card p-2 text-sm text-foreground shadow-lg scrollbar-none lg:top-24 lg:flex-col lg:shadow-none"
       >
         {indicator && (
           <span
             aria-hidden="true"
-            className={`pointer-events-none absolute left-0 top-0 rounded-[7px] bg-log-acc/15 ${
+            className={`pointer-events-none absolute left-0 top-0 rounded-[7px] bg-acc/15 ${
               reduce ? "" : "transition-[transform,width,height] duration-500 ease-site"
             }`}
             style={{ transform: `translate(${indicator.x}px, ${indicator.y}px)`, width: indicator.w, height: indicator.h }}
@@ -205,8 +205,8 @@ export default function CaseFiles({ copy }: Props) {
             onKeyDown={e => onKeyDown(e, index)}
             onPointerEnter={() => preload(c.id)}
             onFocus={() => preload(c.id)}
-            className={`relative shrink-0 whitespace-nowrap rounded-[7px] px-3 py-2 text-left transition-colors focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-log-acc ${
-              c.id === active ? "font-medium text-log-text" : "text-log-mute hover:text-log-text"
+            className={`relative shrink-0 whitespace-nowrap rounded-[7px] px-3 py-2 text-left transition-colors focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-acc ${
+              c.id === active ? "font-medium text-foreground" : "text-muted-foreground hover:text-foreground"
             }`}
           >
             {c.title}

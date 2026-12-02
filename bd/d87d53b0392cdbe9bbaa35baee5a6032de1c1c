@@ -1,0 +1,19 @@
+src/content/blog/beyond-vibe-coding-ai-coding-frameworks.mdx
+  s_57d080e2234a0d::t_b563c91498d388 6,131-140,159-162
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "bdd87d53b0392cdbe9bbaa35baee5a6032de1c1c",
+  "prompts": {},
+  "sessions": {
+    "s_57d080e2234a0d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "6958e013-6dd4-4e79-b899-ffad231da460",
+        "model": "unknown"
+      },
+      "human_author": "el-djalalov <dj4l4l0v@gmail.com>"
+    }
+  }
+}

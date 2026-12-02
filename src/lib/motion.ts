@@ -26,6 +26,17 @@ export function watchVisibility(
   return () => observer.disconnect();
 }
 
+/**
+ * 2D context that draws on the CPU. Some browser and GPU setups show a
+ * GPU-drawn canvas as solid black while reading its pixels back still works,
+ * so a page cannot detect it (seen in Firefox on a laptop with two GPUs).
+ * `willReadFrequently` keeps the canvas off the GPU. The drawings here are a
+ * few thin lines, so the CPU cost is a few milliseconds per frame at most.
+ */
+export function softwareContext2d(canvas: HTMLCanvasElement): CanvasRenderingContext2D | null {
+  return canvas.getContext("2d", { willReadFrequently: true });
+}
+
 /** Read an HSL-triplet token (e.g. "232 100% 80.2%") from computed styles. */
 export function readToken(element: Element, name: string): string {
   return getComputedStyle(element).getPropertyValue(name).trim();

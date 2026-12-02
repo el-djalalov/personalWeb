@@ -1,5 +1,5 @@
 import { onPage } from "@/lib/page-lifecycle";
-import { hsla, prefersReducedMotion, readToken, watchVisibility, whenIdle } from "@/lib/motion";
+import { hsla, prefersReducedMotion, readToken, softwareContext2d, watchVisibility, whenIdle } from "@/lib/motion";
 import { contourY, isIndexContour, lensOffset, lensStrength } from "@/lib/demos/lens";
 
 const LINES = 26;
@@ -14,7 +14,7 @@ const MAX_PUSH_PX = 34;
 onPage(() => {
   const hero = document.getElementById("top");
   const canvas = hero?.querySelector<HTMLCanvasElement>("canvas[data-hero-lines]");
-  const ctx = canvas?.getContext("2d");
+  const ctx = canvas ? softwareContext2d(canvas) : null;
   if (!hero || !canvas || !ctx) return;
 
   const reduce = prefersReducedMotion();

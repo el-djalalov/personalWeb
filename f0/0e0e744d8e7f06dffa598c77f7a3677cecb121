@@ -1,0 +1,19 @@
+src/layouts/BlogPostLayout.astro
+  s_57d080e2234a0d::t_f752900eeb1bf1 177-181,197,216,223
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "f00e0e744d8e7f06dffa598c77f7a3677cecb121",
+  "prompts": {},
+  "sessions": {
+    "s_57d080e2234a0d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "6958e013-6dd4-4e79-b899-ffad231da460",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "el-djalalov <dj4l4l0v@gmail.com>"
+    }
+  }
+}

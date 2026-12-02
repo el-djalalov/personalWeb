@@ -3,6 +3,7 @@ title: "Beyond Vibe Coding: EGM, Spec Kit, OpenSpec and Superpowers Compared"
 seoTitle: "AI Coding Frameworks: EGM, Spec Kit, OpenSpec, Superpowers"
 description: "Four frameworks that add structure to AI coding: the Elephant-Goldfish Model, Spec Kit, OpenSpec and Superpowers. Where each is strict, where it is loose."
 pubDate: 2026-11-14
+updatedDate: 2026-11-30
 author: "Elyor Djalalov"
 tags: ["Spec-Driven Development", "AI", "AI Agents", "Claude Code", "Workflow", "Elephant-Goldfish Model"]
 heroImage: "/images/blog/beyond-vibe-coding.webp"
@@ -127,6 +128,16 @@ For big, risky features, combine the strongest parts. This is what Pandey plans 
 2. **Build with Superpowers or OpenSpec.** Get task tracking across sessions, a progress log, TDD, and spec and code-quality reviews for each task.
 3. **Keep the docs honest.** Run EGM's drift report now and then, or keep OpenSpec's archived specs up to date, so future agent sessions don't work from an outdated picture.
 
+### The Catch When You Mix: Every Tool Has Its Own Folders
+
+Mixing tools has a practical cost. Each one keeps its spec in a different place. Spec Kit puts a feature under `specs/<name>/` with `spec.md`, `plan.md` and `tasks.md`. Kiro, which this post doesn't otherwise cover, uses `.kiro/specs/<name>/` with `requirements.md`, `design.md` and `tasks.md`. OpenSpec keeps active changes under `openspec/changes/` and merges them into `openspec/specs/` when they are archived.
+
+Underneath, they hold the same three things: what to build, how to build it, and the steps. Moving a spec between tools is mostly renaming files. Spekkr's [spec portability guide](https://spekkr.com/guides/spec-portability/) maps Spec Kit and Kiro file by file and converts a real example both ways. It doesn't cover OpenSpec yet. Three lessons from it apply to any mix of tools:
+
+- **Move the files, don't regenerate them.** Some commands rewrite spec files: Spec Kit's `/speckit.specify` and Kiro's spec update. If you run them on a converted spec, they can overwrite the work you just carried over. Rewriting the spec in the new tool's style is a separate step you do by hand.
+- **Project-wide rules don't travel with the spec.** Spec Kit's constitution and Kiro's steering files describe the whole project, not one feature. A converter that moves feature folders leaves them behind, so carry them over yourself.
+- **Keep one source of truth per feature.** If EGM shapes the design and Superpowers builds it, decide which folder holds the spec. Two copies that each tool updates on its own become exactly the drift from section 5.
+
 I learned the "use only what you need" lesson the hard way: parts of my own harness exist and never get used. A smaller process you actually follow beats a bigger one you route around.
 
 There is one more benefit that is easy to miss. Answering design questions one at a time teaches you things. The agent brings up concepts and trade-offs you might not know yet, so planning becomes a learning loop instead of a black box.
@@ -145,3 +156,7 @@ There is one more benefit that is easy to miss. Answering design questions one a
 - **Repomix:** [Guide](https://repomix.com/guide/) · [GitHub](https://github.com/yamadashy/repomix)
 - **Serena:** [Documentation](https://oraios.github.io/serena/) · [GitHub](https://github.com/oraios/serena)
 - **Matt Pocock's skills (grill-me):** [GitHub](https://github.com/mattpocock/skills)
+
+**Moving specs between tools**
+
+- **Spec portability (Spec Kit ↔ Kiro):** [Spekkr guide](https://spekkr.com/guides/spec-portability/). It is written by Spekkr, which runs a spec catalog, and it covers Spec Kit and Kiro only.

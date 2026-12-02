@@ -1,0 +1,21 @@
+src/components/home/cases/CaseFiles.tsx
+  s_1dc72c29cbf966::t_53978d6ba7b8f1 180,185,208-209
+src/components/home/cases/demos/BusDemo.tsx
+  s_1dc72c29cbf966::t_7d9c070efc31ca 113
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "5a5efe62c08a60f71fecfaed0a4c1be3f05516c0",
+  "prompts": {},
+  "sessions": {
+    "s_1dc72c29cbf966": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "84809cb9-b968-4fad-aa86-9b5f7d3991cb",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "el-djalalov <dj4l4l0v@gmail.com>"
+    }
+  }
+}

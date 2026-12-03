@@ -8,6 +8,7 @@ import {
   polygonAreaHa,
   type Point,
 } from "@/lib/demos/geo";
+import { softwareContext2d } from "@/lib/motion";
 import { DemoFrame, ToolButton, useReducedMotion, useThemeVersion } from "../ui";
 
 const MAP_METRES = 1400; // the map spans 1.4 km across
@@ -55,7 +56,7 @@ export default function MapDemo({ label, t }: Props) {
 
   const draw = useCallback(() => {
     const canvas = canvasRef.current;
-    const ctx = canvas?.getContext("2d");
+    const ctx = canvas ? softwareContext2d(canvas) : null;
     if (!canvas || !ctx) return;
     const w = canvas.clientWidth;
     const h = canvas.clientHeight;
